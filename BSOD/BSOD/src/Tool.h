@@ -5,6 +5,6 @@
 #include <utility>
 
 int IntRandom(int begin, int end);
-int floorDiv(int a, int b);
+int FloorDiv(int a, int b);
 
 #endif // !Tool_h

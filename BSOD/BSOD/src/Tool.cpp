@@ -13,7 +13,7 @@ int IntRandom(int begin, int end)
 	return dist(gen);
 }
 
-int floorDiv(int a, int b)
+int FloorDiv(int a, int b)
 {
 	return (a >= 0) ? (a / b) : -((-a + b - 1) / b);
 }

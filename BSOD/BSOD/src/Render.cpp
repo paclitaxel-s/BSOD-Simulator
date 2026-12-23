@@ -92,8 +92,8 @@ void DrawTextCPU(const std::wstring& text, int x, int y, int pixelHeight, int we
 			int topX = penX + gm.gmptGlyphOrigin.x;
 			int topY = originY - gm.gmptGlyphOrigin.y;
 
-			int destinationX0 = floorDiv(topX, superSample);
-			int destinationY0 = floorDiv(topY, superSample);
+			int destinationX0 = FloorDiv(topX, superSample);
+			int destinationY0 = FloorDiv(topY, superSample);
 			int destinationW = (topX - destinationX0 * superSample + gm.gmBlackBoxX + superSample - 1) / superSample;
 			int destinationH = (topY - destinationY0 * superSample + gm.gmBlackBoxY + superSample - 1) / superSample;
 
@@ -109,8 +109,8 @@ void DrawTextCPU(const std::wstring& text, int x, int y, int pixelHeight, int we
 					int bit = (byte >> (7 - (j & 7))) & 1;
 					if (bit)
 					{
-						int tx = floorDiv(topX + j, superSample) - destinationX0;
-						int ty = floorDiv(topY + i, superSample) - destinationY0;
+						int tx = FloorDiv(topX + j, superSample) - destinationX0;
+						int ty = FloorDiv(topY + i, superSample) - destinationY0;
 						if (tx >= 0 && tx < destinationW && ty >= 0 && ty < destinationH)
 						{
 							coverage[ty * destinationW + tx]++;
